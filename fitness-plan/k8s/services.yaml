@@ -1,0 +1,246 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth
+  template:
+    metadata:
+      labels:
+        app: auth
+    spec:
+      containers:
+      - name: auth
+        image: fitness-auth:1.0
+        ports:
+        - containerPort: 8000
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: fitness-secrets
+              key: JWT_SECRET
+        - name: TZ
+          value: Europe/Kyiv
+        - name: DB_HOST
+          value: postgres
+        - name: DB_NAME
+          value: auth
+        - name: DB_USER
+          value: auth
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: fitness-secrets
+              key: AUTH_DB_PASSWORD
+        - name: RABBITMQ_HOST
+          value: rabbitmq
+        - name: RABBITMQ_USER
+          valueFrom:
+            secretKeyRef:
+              name: fitness-secrets
+              key: RABBITMQ_USER
+        - name: RABBITMQ_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: fitness-secrets
+              key: RABBITMQ_PASSWORD
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          periodSeconds: 5
+      enableServiceLinks: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth
+spec:
+  selector:
+    app: auth
+  ports:
+  - port: 8000
+    targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goals
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: goals
+  template:
+    metadata:
+      labels:
+        app: goals
+    spec:
+      containers:
+      - name: goals
+        image: fitness-goals:1.1
+        ports:
+        - containerPort: 8000
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: fitness-secrets
+              key: JWT_SECRET
+        - name: TZ
+          value: Europe/Kyiv
+        - name: DB_HOST
+          value: postgres
+        - name: DB_NAME
+          value: goals
+        - name: DB_USER
+          value: goals
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: fitness-secrets
+              key: GOALS_DB_PASSWORD
+        - name: RABBITMQ_HOST
+          value: rabbitmq
+        - name: RABBITMQ_USER
+          valueFrom:
+            secretKeyRef:
+              name: fitness-secrets
+              key: RABBITMQ_USER
+        - name: RABBITMQ_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: fitness-secrets
+              key: RABBITMQ_PASSWORD
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8000
+          periodSeconds: 5
+      enableServiceLinks: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: goals
+spec:
+  selector:
+    app: goals
+  ports:
+  - port: 8000
+    targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: analytics
+  template:
+    metadata:
+      labels:
+        app: analytics
+    spec:
+      containers:
+      - name: analytics
+        image: fitness-analytics:1.0
+        ports:
+        - containerPort: 8000
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: fitness-secrets
+              key: JWT_SECRET
+        - name: TZ
+          value: Europe/Kyiv
+        - name: DB_HOST
+          value: postgres
+        - name: DB_NAME
+          value: analytics
+        - name: DB_USER
+          value: analytics
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: fitness-secrets
+              key: ANALYTICS_DB_PASSWORD
+        - name: RABBITMQ_HOST
+          value: rabbitmq
+        - name: RABBITMQ_USER
+          valueFrom:
+            secretKeyRef:
+              name: fitness-secrets
+              key: RABBITMQ_USER
+        - name: RABBITMQ_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: fitness-secrets
+              key: RABBITMQ_PASSWORD
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8000
+          periodSeconds: 5
+      enableServiceLinks: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: analytics
+spec:
+  selector:
+    app: analytics
+  ports:
+  - port: 8000
+    targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: fitness-frontend:1.1
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          periodSeconds: 3
+        imagePullPolicy: IfNotPresent
+      enableServiceLinks: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+spec:
+  selector:
+    app: frontend
+  ports:
+  - port: 8080
+    targetPort: 8080
+    nodePort: 30080
+  type: NodePort

@@ -1,0 +1,9 @@
+NAME                          READY   STATUS    RESTARTS      AGE
+analytics-dc5bd8479-8dhv2     1/1     Running   2 (48s ago)   18h
+auth-5c7cb56f94-chm5t         1/1     Running   2 (48s ago)   18h
+frontend-846569f57f-bn2w8     1/1     Running   1 (48s ago)   69s
+goals-8bf77896d-7x5nb         1/1     Running   1 (48s ago)   69s
+grafana-767bdc6798-w68mc      1/1     Running   2 (48s ago)   18h
+postgres-6969f45b87-rf8hr     1/1     Running   2 (48s ago)   18h
+prometheus-74c99cd7dd-6cksc   1/1     Running   2 (48s ago)   18h
+rabbitmq-66c477768b-whrrf     1/1     Running   2 (48s ago)   18h

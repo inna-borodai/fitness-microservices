@@ -1,0 +1,4 @@
+OK registration, login, validation, profile event
+OK goal CRUD, dates, required weights and ownership
+OK history, comparison, missing sizes and profile snapshots
+OK logout in all services

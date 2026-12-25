@@ -1,0 +1,9 @@
+SERVICE      STATUS
+analytics    Up 7 minutes (healthy)
+auth         Up 7 minutes (healthy)
+frontend     Up About a minute (healthy)
+goals        Up About a minute (healthy)
+grafana      Up 7 minutes
+postgres     Up 7 minutes (healthy)
+prometheus   Up 7 minutes
+rabbitmq     Up 7 minutes (healthy)

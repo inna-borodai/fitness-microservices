@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Темп · Фітнес-план</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<template id="brand"><span class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#c4ee76"/><path d="M6 22h7l5-11 4 18 5-12 2 5h5" fill="none" stroke="#103d34" stroke-width="3" stroke-linejoin="round"/></svg>Темп</span></template>
+<p id="message" role="status" hidden></p>
+<main id="guest">
+  <aside><div class="logo"></div><h1>Рухайся<br>у своєму темпі</h1><p>Твої цілі, заміри та прогрес в одному місці.</p></aside>
+  <div class="entry"><form id="login-form">
+    <small>ФІТНЕС-ПЛАН</small><h2 id="welcome">З поверненням!</h2>
+    <div class="tabs"><button type="button" id="login" class="active">Вхід</button><button type="button" id="register">Реєстрація</button></div>
+    <label>Електронна пошта<input name="email" type="email" autocomplete="username" placeholder="name@example.com" required></label>
+    <label>Пароль<input name="password" type="password" autocomplete="current-password" placeholder="Щонайменше 8 символів" minlength="8" maxlength="128" required></label>
+    <button id="enter">Увійти →</button>
+  </form></div>
+</main>
+<div id="app" hidden>
+<header><div class="wrap row"><div class="logo"></div>
+<nav><button data-page="analytics">Огляд</button><button data-page="goals">Мої цілі</button><button data-page="profile">Профіль</button></nav>
+<button id="logout" class="light">Вийти ↗</button></div></header>
+<main class="wrap">
+<section id="profile" hidden>
+<h1>Мій профіль</h1>
+<form id="profile-form" class="panel grid">
+<div class="wide"><h2>Особисті дані</h2><p id="email"></p></div>
+<label>Ім’я<input name="name" maxlength="80" required></label>
+<label>Стать<select name="sex"><option value="female">Жіноча</option><option value="male">Чоловіча</option></select></label>
+<label>Вік, років<input name="age" type="number" min="14" max="100" required></label>
+<label>Зріст, см<input name="height_cm" type="number" min="100" max="250" step="0.1" required></label>
+<p class="wide">Ці дані потрібні для оцінки складу тіла. Зміни діятимуть для нових замірів.</p>
+<button>Зберегти профіль</button>
+</form></section>
+<section id="goals" hidden>
+<div class="row"><h1>Мої цілі</h1><button id="new-goal">＋ Нова ціль</button></div>
+<div id="goal-list"></div>
+</section>
+<section id="analytics" hidden>
+<div class="hero"><small>ОГЛЯД АКТИВНОСТІ</small><h1 id="greeting"></h1><button id="new-measure">＋ Додати замір</button></div>
+<div class="stats" id="stats"></div>
+<div class="panel"><div class="row"><h2>Динаміка ваги</h2><div id="period"><select aria-label="Початок періоду" id="from"></select> — <select aria-label="Кінець періоду" id="to"></select></div></div>
+<div id="chart"></div><p id="difference"></p></div>
+<div class="panel"><h2>Історія замірів</h2><div class="scroll"><table id="measure-table"></table></div>
+<p>Склад тіла — орієнтовна оцінка. Для розрахунку частки жиру потрібні обхвати шиї та талії, для жінок також стегон.</p></div>
+</section></main></div>
+<dialog id="goal-dialog"><form id="goal-form" class="grid">
+<h2 class="wide" id="goal-heading">Нова ціль</h2>
+<input name="id" type="hidden">
+<label class="wide">Назва<input name="title" maxlength="120" required placeholder="Наприклад, пробігти 5 км"></label>
+<label>Тип<select name="type"><option value="weight_loss">Схуднення</option><option value="muscle_gain">Набір м’язової маси</option><option value="health">Підтримка здоров’я</option></select></label>
+<label>Тривалість<select name="term"><option value="short">Короткострокова</option><option value="long">Довгострокова</option></select></label>
+<label id="start-label">Початкова вага, кг<input name="start_value" type="number" min="25" max="400" step="0.1"></label>
+<label><span id="target-label">Бажана вага, кг</span><input name="target_value" type="number" min="0" max="500" step="0.1"></label>
+<label class="wide">Досягти до<input name="deadline" type="date" required></label>
+<button type="button" class="light cancel">Скасувати</button><button>Зберегти</button>
+</form></dialog>
+<dialog id="measure-dialog"><form id="measure-form" class="grid">
+<h2 class="wide">Новий замір</h2>
+<label>Дата<input name="measured_on" type="date" min="1900-01-01" required></label>
+<label>Вага, кг<input name="weight_kg" type="number" min="25" max="400" step="0.1" required></label>
+<p class="wide">Обхвати тіла (необов’язково)</p>
+<label>Шия, см<input name="neck_cm" type="number" min="15" max="250" step="0.1"></label>
+<label>Груди, см<input name="chest_cm" type="number" min="15" max="250" step="0.1"></label>
+<label>Талія, см<input name="waist_cm" type="number" min="15" max="250" step="0.1"></label>
+<label>Стегна, см<input name="hips_cm" type="number" min="15" max="250" step="0.1"></label>
+<button type="button" class="light cancel">Скасувати</button><button>Додати</button>
+</form></dialog>
+<script src="app.js"></script></body></html>
